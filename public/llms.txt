@@ -17,3 +17,4 @@ Ich unterstütze Sie bei IT-Beratung, Support und dem Betrieb Ihrer Systeme. Mei
 - [Kontakt und Impressum](/kontakt-und-impressum): Kontaktdaten, Anschriften und digitale Visitenkarte.
 - [Signal](/signal): Kontakt über Signal.
 - [Notepad++](/notepadplusplus): Informationen und Prüfbefehle zum Sicherheitsvorfall.
+- [Digital souverän](/digital-souveraen): Handout zum Vortrag bei der Roadshow zur digitalen Sicherheit im Kreis Recklinghausen.

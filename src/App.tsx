@@ -24,6 +24,7 @@ import NotFound from "./pages/NotFound";
 import Datensicherung from "./pages/Datensicherung";
 import Upload from "./pages/Upload";
 import SouveraenitaetsCheck from "./pages/SouveraenitaetsCheck";
+import DigitalSouveraen from "./pages/DigitalSouveraen";
 
 const queryClient = new QueryClient();
 
@@ -44,6 +45,7 @@ const pages: Record<ContentRoute, ComponentType> = {
   "/kunden/zahnarzt-am-markt": KundenZahnarztAmMarkt,
   "/upload": Upload,
   "/souveraenitaets-check": SouveraenitaetsCheck,
+  "/digital-souveraen": DigitalSouveraen,
 };
 
 const App = () => (

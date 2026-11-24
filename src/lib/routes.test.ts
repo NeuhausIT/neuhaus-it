@@ -5,9 +5,9 @@ import { readFileSync } from "node:fs";
 import { canonicalUrl, contentRoutes, redirects, externalRedirects, noindexRoutes, indexableRoutes } from "./routes";
 
 describe("Statische Routen und Suchmaschinenregeln", () => {
-  test("Alle 16 Inhaltsrouten sind eindeutig registriert", () => {
-    assert.deepEqual([...contentRoutes].sort(), ["/", "/terminbuchungen", "/preise", "/datensicherung", "/kontakt-und-impressum", "/managed-nodes", "/fernwartung", "/leitbild", "/geschaeftsmodell-und-differenzierung", "/managed-it-services-msp-monitoring", "/signal", "/tresor", "/notepadplusplus", "/kunden/zahnarzt-am-markt", "/upload", "/souveraenitaets-check"].sort());
-    assert.equal(new Set(contentRoutes).size, 16);
+  test("Alle 17 Inhaltsrouten sind eindeutig registriert", () => {
+    assert.deepEqual([...contentRoutes].sort(), ["/", "/terminbuchungen", "/preise", "/datensicherung", "/kontakt-und-impressum", "/managed-nodes", "/fernwartung", "/leitbild", "/geschaeftsmodell-und-differenzierung", "/managed-it-services-msp-monitoring", "/signal", "/tresor", "/notepadplusplus", "/kunden/zahnarzt-am-markt", "/upload", "/souveraenitaets-check", "/digital-souveraen"].sort());
+    assert.equal(new Set(contentRoutes).size, 17);
   });
   test("Beide Termin-Aliase leiten auf Terminbuchungen", () => {
     assert.equal(redirects["/termine"], "/terminbuchungen");
@@ -35,17 +35,24 @@ describe("Statische Routen und Suchmaschinenregeln", () => {
     assert.ok(!Object.prototype.hasOwnProperty.call(redirects, "/uploads"));
     assert.ok(!indexableRoutes.some(route => String(route) === "/uploads"));
   });
-  test("Sitemap enthält genau elf öffentliche Inhaltsseiten", () => {
+  test("Sitemap enthält genau zwölf öffentliche Inhaltsseiten", () => {
     const sitemap = readFileSync(new URL("../../public/sitemap.xml", import.meta.url), "utf8");
     const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
     assert.deepEqual(urls.sort(), indexableRoutes.map(canonicalUrl).sort());
-    assert.equal(urls.length, 11);
+    assert.equal(urls.length, 12);
   });
-  test("Sitemap verwendet ausschließlich das fest vorgegebene Änderungsdatum", () => {
+  test("Sitemap behält das vorgegebene Änderungsdatum und nutzt für die neue Seite den Stand des Handouts", () => {
     const sitemap = readFileSync(new URL("../../public/sitemap.xml", import.meta.url), "utf8");
-    const dates = [...sitemap.matchAll(/<lastmod>(.*?)<\/lastmod>/g)].map(match => match[1]);
-    assert.equal(dates.length, 11);
-    assert.ok(dates.every(date => date === "2026-11-16"));
+    const dates = new Map([...sitemap.matchAll(/<url>[\s\S]*?<\/url>/g)].map(match => {
+      const loc = match[0].match(/<loc>(.*?)<\/loc>/)?.[1];
+      const lastmod = match[0].match(/<lastmod>(.*?)<\/lastmod>/)?.[1];
+      return [loc, lastmod];
+    }));
+    assert.equal(dates.get("https://neuhaus-it.de/digital-souveraen"), "2026-11-24");
+    assert.deepEqual(
+      [...dates].filter(([loc]) => loc !== "https://neuhaus-it.de/digital-souveraen").map(([, lastmod]) => lastmod),
+      Array(11).fill("2026-11-16"),
+    );
   });
   test("KI-Seitenliste enthält weder noindex-Seiten noch Weiterleitungen", () => {
     const llms = readFileSync(new URL("../../public/llms.txt", import.meta.url), "utf8");

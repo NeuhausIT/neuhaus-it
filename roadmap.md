@@ -7,6 +7,10 @@
 - [x] Hauptmenü unter Leistungen ergänzen; Metadaten, strukturierte Daten und Sitemap prüfen.
 - [x] Preisregeln testen und Kontaktfluss auf Desktop und Smartphone prüfen.
 
+# Vortrags-Handout
+- [x] /digital-souveraen mit Hero, Download-Button, Kernpunkten, Angeboten und Hinweisen anlegen; Sitemap und llms.txt ergänzen; Desktop und Smartphone geprüft.
+- [ ] Handout-PDF unter public/downloads/Neuhaus-IT_Handout_Digital-souveraen.pdf ablegen; der Link ist gesetzt, die Datei fehlt noch.
+
 # Statisches Vorrendern
 - [x] Gemeinsame Routen, Build-Vorrendern, Weiterleitungen und Hydration einbauen.
 - [x] Metadaten, Sitemap und llms.txt ergänzen.
