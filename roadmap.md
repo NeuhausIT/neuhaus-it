@@ -9,7 +9,7 @@
 
 # Vortrags-Handout
 - [x] /digital-souveraen mit Hero, Download-Button, Kernpunkten, Angeboten und Hinweisen anlegen; Sitemap und llms.txt ergänzen; Desktop und Smartphone geprüft.
-- [ ] Handout-PDF unter public/downloads/Neuhaus-IT_Handout_Digital-souveraen.pdf ablegen; der Link ist gesetzt, die Datei fehlt noch.
+- [x] Handout-PDF unter public/downloads/Neuhaus-IT_Handout_Digital-souveraen.pdf ablegen; Download-Button liefert die Datei unverändert aus.
 
 # Statisches Vorrendern
 - [x] Gemeinsame Routen, Build-Vorrendern, Weiterleitungen und Hydration einbauen.
