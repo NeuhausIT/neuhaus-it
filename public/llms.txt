@@ -18,3 +18,4 @@ Ich unterstütze Sie bei IT-Beratung, Support und dem Betrieb Ihrer Systeme. Mei
 - [Signal](/signal): Kontakt über Signal.
 - [Notepad++](/notepadplusplus): Informationen und Prüfbefehle zum Sicherheitsvorfall.
 - [Digital souverän](/digital-souveraen): Handout zum Vortrag bei der Roadshow zur digitalen Sicherheit im Kreis Recklinghausen.
+- [FRITZ!Box: verschlüsseltes DNS ohne Zensur](/fritzbox-dns-over-tls): Anleitung zu DNS over TLS mit UncensoredDNS und Einrichtung als Leistung.

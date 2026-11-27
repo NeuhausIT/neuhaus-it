@@ -13,6 +13,7 @@ const Header = () => (
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem asChild><Link to="/datensicherung">Datensicherung</Link></DropdownMenuItem>
+          <DropdownMenuItem asChild><Link to="/fritzbox-dns-over-tls">FRITZ!Box: DNS over TLS</Link></DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     </nav>

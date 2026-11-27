@@ -5,9 +5,9 @@ import { readFileSync } from "node:fs";
 import { canonicalUrl, contentRoutes, redirects, externalRedirects, noindexRoutes, indexableRoutes } from "./routes";
 
 describe("Statische Routen und Suchmaschinenregeln", () => {
-  test("Alle 17 Inhaltsrouten sind eindeutig registriert", () => {
-    assert.deepEqual([...contentRoutes].sort(), ["/", "/terminbuchungen", "/preise", "/datensicherung", "/kontakt-und-impressum", "/managed-nodes", "/fernwartung", "/leitbild", "/geschaeftsmodell-und-differenzierung", "/managed-it-services-msp-monitoring", "/signal", "/tresor", "/notepadplusplus", "/kunden/zahnarzt-am-markt", "/upload", "/souveraenitaets-check", "/digital-souveraen"].sort());
-    assert.equal(new Set(contentRoutes).size, 17);
+  test("Alle 18 Inhaltsrouten sind eindeutig registriert", () => {
+    assert.deepEqual([...contentRoutes].sort(), ["/", "/terminbuchungen", "/preise", "/datensicherung", "/kontakt-und-impressum", "/managed-nodes", "/fernwartung", "/leitbild", "/geschaeftsmodell-und-differenzierung", "/managed-it-services-msp-monitoring", "/signal", "/tresor", "/notepadplusplus", "/kunden/zahnarzt-am-markt", "/upload", "/souveraenitaets-check", "/digital-souveraen", "/fritzbox-dns-over-tls"].sort());
+    assert.equal(new Set(contentRoutes).size, 18);
   });
   test("Beide Termin-Aliase leiten auf Terminbuchungen", () => {
     assert.equal(redirects["/termine"], "/terminbuchungen");
@@ -35,11 +35,11 @@ describe("Statische Routen und Suchmaschinenregeln", () => {
     assert.ok(!Object.prototype.hasOwnProperty.call(redirects, "/uploads"));
     assert.ok(!indexableRoutes.some(route => String(route) === "/uploads"));
   });
-  test("Sitemap enthält genau zwölf öffentliche Inhaltsseiten", () => {
+  test("Sitemap enthält genau dreizehn öffentliche Inhaltsseiten", () => {
     const sitemap = readFileSync(new URL("../../public/sitemap.xml", import.meta.url), "utf8");
     const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
     assert.deepEqual(urls.sort(), indexableRoutes.map(canonicalUrl).sort());
-    assert.equal(urls.length, 12);
+    assert.equal(urls.length, 13);
   });
   test("Sitemap behält das vorgegebene Änderungsdatum und nutzt für die neue Seite den Stand des Handouts", () => {
     const sitemap = readFileSync(new URL("../../public/sitemap.xml", import.meta.url), "utf8");
@@ -49,8 +49,9 @@ describe("Statische Routen und Suchmaschinenregeln", () => {
       return [loc, lastmod];
     }));
     assert.equal(dates.get("https://neuhaus-it.de/digital-souveraen"), "2026-11-24");
+    assert.equal(dates.get("https://neuhaus-it.de/fritzbox-dns-over-tls"), "2026-11-27");
     assert.deepEqual(
-      [...dates].filter(([loc]) => loc !== "https://neuhaus-it.de/digital-souveraen").map(([, lastmod]) => lastmod),
+      [...dates].filter(([loc]) => !["https://neuhaus-it.de/digital-souveraen", "https://neuhaus-it.de/fritzbox-dns-over-tls"].includes(String(loc))).map(([, lastmod]) => lastmod),
       Array(11).fill("2026-11-16"),
     );
   });

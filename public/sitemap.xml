@@ -72,4 +72,10 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <lastmod>2026-11-27</lastmod>
+    <loc>https://neuhaus-it.de/fritzbox-dns-over-tls</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

@@ -25,6 +25,7 @@ import Datensicherung from "./pages/Datensicherung";
 import Upload from "./pages/Upload";
 import SouveraenitaetsCheck from "./pages/SouveraenitaetsCheck";
 import DigitalSouveraen from "./pages/DigitalSouveraen";
+import FritzboxDns from "./pages/FritzboxDns";
 
 const queryClient = new QueryClient();
 
@@ -46,6 +47,7 @@ const pages: Record<ContentRoute, ComponentType> = {
   "/upload": Upload,
   "/souveraenitaets-check": SouveraenitaetsCheck,
   "/digital-souveraen": DigitalSouveraen,
+  "/fritzbox-dns-over-tls": FritzboxDns,
 };
 
 const App = () => (

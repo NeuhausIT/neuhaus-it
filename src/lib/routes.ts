@@ -5,7 +5,7 @@ export const contentRoutes = [
   "/kontakt-und-impressum", "/managed-nodes", "/fernwartung", "/leitbild",
   "/geschaeftsmodell-und-differenzierung", "/managed-it-services-msp-monitoring",
   "/signal", "/tresor", "/notepadplusplus", "/kunden/zahnarzt-am-markt", "/upload",
-  "/souveraenitaets-check", "/digital-souveraen",
+  "/souveraenitaets-check", "/digital-souveraen", "/fritzbox-dns-over-tls",
 ] as const;
 
 export type ContentRoute = typeof contentRoutes[number];

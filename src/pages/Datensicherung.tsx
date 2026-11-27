@@ -109,6 +109,10 @@ const Datensicherung = () => (
         <div className="max-w-4xl mx-auto"><LockKeyhole className="h-8 w-8 text-accent mb-4" aria-hidden="true" /><h2 id="privacy-title" className="text-3xl font-bold mb-6">Ihre Daten bleiben Ihre Daten</h2><div className="grid md:grid-cols-2 gap-6 text-base leading-relaxed"><p>Ihre Daten werden vor dem Hochladen verschlüsselt. Für die Sicherung außer Haus nutze ich Speicherorte in Deutschland.</p><p>Ich setze bewährte Open-Source-Werkzeuge ein – freie Software ohne Lizenzbindung. Sie behalten die Schlüssel zu Ihren Daten.</p></div></div>
       </section>
 
+      <section className="px-4 py-8" aria-labelledby="more-title">
+        <div className="max-w-4xl mx-auto"><h2 id="more-title" className="text-2xl font-bold mb-3">Weitere Leistungen</h2><p className="text-base"><Link to="/fritzbox-dns-over-tls" className="underline underline-offset-4">FRITZ!Box: verschlüsseltes DNS ohne Zensur einrichten</Link> – Anleitung und Einrichtung als Leistung.</p></div>
+      </section>
+
       <section className="px-4 py-12 border-t border-border" aria-labelledby="faq-title">
         <div className="max-w-4xl mx-auto"><h2 id="faq-title" className="text-3xl font-bold mb-8">Häufige Fragen zur Datensicherung</h2><Accordion type="single" collapsible>{backupFaq.map((faq, index) => <AccordionItem key={faq.question} value={`faq-${index}`}><AccordionTrigger className="text-base md:text-lg text-left gap-4">{faq.question}</AccordionTrigger><AccordionContent className="text-base leading-relaxed">{faq.answer}</AccordionContent></AccordionItem>)}</Accordion></div>
       </section>
