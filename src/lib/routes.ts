@@ -18,7 +18,7 @@ export const redirects = {
 } as const;
 
 export const externalRedirects = {
-  "/uploads": "https://cloud.neuhaus-it.de/s/4cqZBMrHDXwGKSj",
+  "/uploads": "https://cloud.neuhaus-it.de/s/3J8r45P23MDbXDF",
 } as const;
 
 export const noindexRoutes: readonly ContentRoute[] = [

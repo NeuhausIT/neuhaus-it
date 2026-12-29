@@ -31,7 +31,7 @@ describe("Statische Routen und Suchmaschinenregeln", () => {
     assert.equal(canonicalUrl(redirects["/check"]), "https://neuhaus-it.de/souveraenitaets-check");
   });
   test("Uploads leitet extern auf die vorgegebene Nextcloud-Freigabe", () => {
-    assert.equal(externalRedirects["/uploads"], "https://cloud.neuhaus-it.de/s/4cqZBMrHDXwGKSj");
+    assert.equal(externalRedirects["/uploads"], "https://cloud.neuhaus-it.de/s/3J8r45P23MDbXDF");
     assert.ok(!Object.prototype.hasOwnProperty.call(redirects, "/uploads"));
     assert.ok(!indexableRoutes.some(route => String(route) === "/uploads"));
   });
